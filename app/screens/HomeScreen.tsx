@@ -1,5 +1,5 @@
-import React from 'react';
 import { SafeAreaView, View, Text, StyleSheet } from 'react-native';
+import React from 'react'
 
 const HomeScreen = () => {
   return (
@@ -7,12 +7,11 @@ const HomeScreen = () => {
       <View style={styles.container}>
         <Text style={styles.title}>Hola, Viajero</Text>
         <Text style={styles.subtitle}>Gestiona tus viajes y gastos</Text>
-        {/* Aquí puedes agregar la barra de búsqueda, tarjetas de viajes, botón de nuevo viaje, etc. */}
+
       </View>
     </SafeAreaView>
-  );
-};
-
+  )
+}
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
@@ -35,4 +34,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default HomeScreen;
+export default HomeScreen
