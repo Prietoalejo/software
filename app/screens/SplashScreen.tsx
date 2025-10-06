@@ -1,19 +1,34 @@
 import React, { useEffect } from 'react';
-import { View, Text, StyleSheet, ActivityIndicator } from 'react-native';
+import { ActivityIndicator, Animated, Image, StyleSheet, View } from 'react-native';
 
 const SplashScreen = ({ navigation }: any) => {
+
+  const fadeAnim = new Animated.Value(0);
+
   useEffect(() => {
+    Animated.timing(fadeAnim, {
+      toValue: 1,
+      duration: 1500, // Duración del fade-in
+      useNativeDriver: true,
+    }).start();
+
     const timer = setTimeout(() => {
+      // Navega a la pantalla de Login después de 3000 milisegundos (3 segundos)
       navigation.replace('Login');
-    }, 2000);
+    }, 3000); 
+
     return () => clearTimeout(timer);
-  }, [navigation]);
+  }, [navigation, fadeAnim]);
 
   return (
     <View style={styles.container}>
-      {/* Aquí puedes poner tu logo o imagen */}
-      <Text style={styles.logo}>PanaPay</Text>
-      <ActivityIndicator size="large" color="#007AFF" />
+      <Animated.View style={{ opacity: fadeAnim }}>
+        <Image
+          source={require('../../assets/pana-pay-logo.png')}
+          style={styles.logo}
+        />
+      </Animated.View>
+      <ActivityIndicator size="large" color="#007AFF" style={styles.spinner} />
     </View>
   );
 };
@@ -23,14 +38,16 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#fff',
+    backgroundColor: '#F7F5F2', 
   },
   logo: {
-    fontSize: 36,
-    fontWeight: 'bold',
-    color: '#007AFF',
-    marginBottom: 24,
+    width: 400,
+    height: 400,
+    resizeMode: 'contain',
   },
+  spinner: {
+    marginTop: 20, 
+  }
 });
 
 export default SplashScreen;
