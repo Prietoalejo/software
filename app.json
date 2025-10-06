@@ -17,9 +17,7 @@
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false
     },
-    "web": {
-      
-    },
+    "web": {},
     "plugins": [
       [
         "expo-splash-screen",
@@ -32,7 +30,8 @@
             "backgroundColor": "#000000"
           }
         }
-      ]
+      ],
+      "expo-router"
     ],
     "experiments": {
       "typedRoutes": true,
